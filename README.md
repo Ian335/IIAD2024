@@ -139,10 +139,10 @@ That is close to the 31 MPa net-section stress at which 2B failed. Two independe
 
 ## What I would do next
 
-1. Print three to five specimens of each design, so differences can be tested for significance.
+1. Print three to five specimens of each design, so I can test differences for significance.
 2. Fit the material card to a plain printed tensile bar, then re-run the simulations.
-3. Measure strain on the specimen itself with an extensometer or digital image correlation, to get a real modulus.
-4. Fix one base geometry and vary a single parameter at a time (hole shape, size, spacing, orientation), as the report proposes.
+3. Measure strain on the specimen itself with an extensometer to get a real modulus.
+4. Have a fixed base geometry and vary a single parameter at a time (hole shape, size, spacing, orientation), as my team's final report proposes.
 5. Add fillets at every strut junction of 2B to see how far the triangular truss can go.
 
 ## Repository contents
