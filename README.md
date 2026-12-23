@@ -4,13 +4,13 @@
 
 Aircraft structures earn their keep by carrying load with as little mass as possible. This project asked a small version of that question: if half the material in the middle of a tensile specimen has to go, which hole pattern keeps the most strength?
 
-I designed lattice specimens in SolidWorks, simulated them, 3D-printed them and pulled them to failure on a universal testing machine over three rounds. My triangular design (2B) carried **1,652 N**, **2.9 times** the load of the hexagonal and rectangular designs, at 14.84 g. It had the highest strength per gram and absorbed the most energy of the five specimens.
+I designed lattice specimens in SolidWorks, simulated them, 3D-printed them and pulled them to failure on a universal testing machine over three rounds. My triangular design (2B) carried **1,652 N**, about **three times** the load of the hexagonal and rectangular designs, at 14.84 g. It had the highest strength per gram and absorbed the most energy of the five specimens.
 
 ![Tensile results by specimen](images/results_summary.png)
 
 ## What I did
 
-- Designed and modeled the round-2 specimens in SolidWorks: the hexagonal (2A) and triangular (2B) lattices, including the reinforced centre of 2B.
+- Designed and modeled the round-2 specimens in SolidWorks: the hexagonal (2A) and triangular (2B) lattices, including the reinforced center of 2B.
 - Set up the strain and stress simulations: SolidWorks Simulation for 2A and COMSOL Multiphysics for the lattice studies.
 - 3D-printed and tensile-tested the specimens with the team, then interpreted the results against the simulations.
 - Modeled my own parts for the course's SolidWorks modelling midterm (files in this repo).
@@ -23,7 +23,9 @@ Each specimen is a flat bar 25 mm wide, 5 mm thick and about 144 mm long, with a
 
 1. **Volume.** The lattice region must keep no more than half of its solid volume:
 
-$$\frac{V_\text{printed}}{V_\text{solid}} \le 0.5$$
+```math
+\frac{V_\text{printed}}{V_\text{solid}} \le 0.5
+```
 
    Because every part is a straight extrusion, this is the same as holes covering at least half of the lattice region in plan view. Measured from the CAD top views, the holes cover roughly 45 to 55% of that region.
 
@@ -38,7 +40,7 @@ Parts were printed on a Sindoh 3DWOX. The first prints broke early from internal
 | 1 | 1A | Four rectangular windows | The simplest way to remove half the material. A baseline |
 | 1 | 1B | 5 x 11 array of circular holes | Round holes have no corners, so lower stress concentration |
 | 2 | 2A | Hexagonal array | Honeycomb-style cells spread load evenly through the struts |
-| 2 | 2B | Triangular truss with a reinforced centre | Triangles are rigid, keep diagonal load paths and interrupt crack growth. The centre is where the earlier specimens tended to fail |
+| 2 | 2B | Triangular truss with a reinforced center | Triangles are rigid, keep diagonal load paths and interrupt crack growth. The center is where the earlier specimens tended to fail |
 | 3 | 3 | Repeat of 1B | Repeatability check |
 
 ## How the data was reduced
@@ -47,11 +49,15 @@ The machine records load $F$ and crosshead displacement $\delta$. For every test
 
 **Engineering stress and strain**, on the gross section $w \times t = 25 \times 5 = 125\ \text{mm}^2$ and length $L_0 = 144\ \text{mm}$, with the preload $F_0$ removed:
 
-$$\sigma = \frac{F - F_0}{w\,t}, \qquad \varepsilon = \frac{\delta}{L_0}$$
+```math
+\sigma = \frac{F - F_0}{w\,t}, \qquad \varepsilon = \frac{\delta}{L_0}
+```
 
 **Elastic slope.** A 200-point window slides along the first half of the curve, and the window with the best straight-line fit sets the slope $E$:
 
-$$R^2 = 1 - \frac{\sum_i (\sigma_i - \hat\sigma_i)^2}{\sum_i (\sigma_i - \bar\sigma)^2}$$
+```math
+R^2 = 1 - \frac{\sum_i (\sigma_i - \hat\sigma_i)^2}{\sum_i (\sigma_i - \bar\sigma)^2}
+```
 
 **Yield**, by the 0.1% offset method: the point where the curve meets the line $\sigma = E(\varepsilon - 0.001)$.
 
@@ -59,7 +65,9 @@ $$R^2 = 1 - \frac{\sum_i (\sigma_i - \hat\sigma_i)^2}{\sum_i (\sigma_i - \bar\si
 
 **Fracture energy** per unit volume, the area under the curve by the trapezoid rule:
 
-$$U = \int_0^{\varepsilon_f} \sigma\, d\varepsilon \approx \sum_i \tfrac{1}{2}(\sigma_i + \sigma_{i-1})(\varepsilon_i - \varepsilon_{i-1})$$
+```math
+U = \int_0^{\varepsilon_f} \sigma\, d\varepsilon \approx \sum_i \tfrac{1}{2}(\sigma_i + \sigma_{i-1})(\varepsilon_i - \varepsilon_{i-1})
+```
 
 The record is cut at the last point above 80% of peak stress, so $\varepsilon_f$ is the strain where the load has fallen to 80% of its peak.
 
@@ -89,7 +97,9 @@ The script is `tensile_analysis.py`.
 
 The narrowest cross-section sets the net area that carries the load. Define the net-section fraction $\varphi = w_\text{net,min}/w$ and the net-section stress at failure:
 
-$$\sigma_\text{net} = \frac{\sigma_\text{UTS}}{\varphi}$$
+```math
+\sigma_\text{net} = \frac{\sigma_\text{UTS}}{\varphi}
+```
 
 From the CAD top views:
 
@@ -100,9 +110,11 @@ From the CAD top views:
 
 1A and 2B left almost the same width of material at their weakest section, yet 2B carried 2.9 times the load. The difference is geometry. 1A cracked straight across at the cross-bar where four sharp window corners meet (photo below), which is classic corner stress concentration. In the 1A simulation, rounding those corners with 1 mm fillets cut peak stress by 29%:
 
-$$1 - \frac{1.614\ \text{MPa}}{2.279\ \text{MPa}} = 0.29$$
+```math
+1 - \frac{1.614\ \text{MPa}}{2.279\ \text{MPa}} = 0.29
+```
 
-2B's triangular truss splits the load across many diagonal struts. When one corner starts to yield, its neighbours pick up the load instead of the section unzipping. That fits the shape of its curve: 2B kept climbing to 13.2 MPa and then dropped slowly, which is why its fracture energy is 2.2 times that of the next-best design.
+2B's triangular truss splits the load across many diagonal struts. When one corner starts to yield, its neighbors pick up the load instead of the section unzipping. That fits the shape of its curve: 2B kept climbing to 13.2 MPa and then dropped slowly, which is why its fracture energy is 2.2 times that of the next-best design.
 
 The struts of 1B and 2A are only one or two pixels wide in the CAD images, too thin to measure $\varphi$ reliably, so they are left out of this table.
 
@@ -112,11 +124,15 @@ The struts of 1B and 2A are only one or two pixels wide in the CAD images, too t
 
 Under a 1,000 N pull, the SolidWorks model of 2A peaks at 48.2 MPa von Mises on the struts between hexagons. The gross nominal stress is $1000/125 = 8$ MPa, so the effective stress concentration on the gross section is
 
-$$K_\text{eff} = \frac{\sigma_\text{max}}{\sigma_\text{nom}} = \frac{48.2}{8.0} \approx 6$$
+```math
+K_\text{eff} = \frac{\sigma_\text{max}}{\sigma_\text{nom}} = \frac{48.2}{8.0} \approx 6
+```
 
 The simulation predicted 2A would still be elastic at 1,000 N, but the printed part broke at 558 N. If the model is linear, the peak strut stress at the real failure load is
 
-$$48.2 \times \frac{558}{1000} \approx 27\ \text{MPa}$$
+```math
+48.2 \times \frac{558}{1000} \approx 27\ \text{MPa}
+```
 
 That is close to the 31 MPa net-section stress at which 2B failed. Two independent routes give a strut strength of roughly 27 to 31 MPa for the printed plastic, about half of the 60 MPa yield in the material card used in simulation. FDM layer bonding and residual voids are the likely reasons. The lesson for the next design: calibrate the material card with a plain printed bar before trusting a strength prediction.
 
